@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prazo Real — Estimador de prazo de entrega</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-text">Prazo Real</span>
+      </div>
+      <p class="tagline">Estime a data de entrega do seu projeto com clareza</p>
+    </header>
+
+    <main class="layout">
+      <section class="card form-card">
+        <form id="estimate-form" novalidate>
+          <div class="field">
+            <label for="project-name">Nome do projeto</label>
+            <input type="text" id="project-name" name="project-name" placeholder="Ex.: Identidade visual — Café Aurora" required>
+          </div>
+
+          <div class="field">
+            <label for="start-date">Data de início</label>
+            <input type="date" id="start-date" name="start-date" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="estimated-hours">Horas estimadas de trabalho</label>
+              <input type="number" id="estimated-hours" name="estimated-hours" min="0.5" step="0.5" placeholder="Ex.: 40" required>
+            </div>
+
+            <div class="field">
+              <label for="daily-hours">Horas disponíveis por dia</label>
+              <input type="number" id="daily-hours" name="daily-hours" min="0.5" max="24" step="0.5" placeholder="Ex.: 4" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="buffer">Margem de segurança (%)</label>
+            <input type="number" id="buffer" name="buffer" min="0" max="200" step="1" placeholder="Ex.: 20" value="20">
+            <span class="hint">Um percentual extra para imprevistos e revisões</span>
+          </div>
+
+          <button type="submit" class="btn-primary">Calcular prazo</button>
+        </form>
+      </section>
+
+      <section class="card result-card" id="result-card" hidden>
+        <h2 class="result-title">Resultado</h2>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span class="result-label">Dias úteis estimados</span>
+            <span class="result-value" id="result-days">—</span>
+          </div>
+
+          <div class="result-item result-item--accent">
+            <span class="result-label">Data de entrega recomendada</span>
+            <span class="result-value result-value--accent" id="result-date">—</span>
+          </div>
+        </div>
+
+        <p class="result-note" id="result-note"></p>
+      </section>
+
+      <section class="card result-card result-empty" id="empty-card">
+        <p>Preencha o formulário ao lado para ver a estimativa de prazo do seu projeto.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Prazo Real não conta sábados e domingos como dias úteis.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

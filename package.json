@@ -1,0 +1,13 @@
+{
+  "name": "prazo-real",
+  "version": "1.0.0",
+  "description": "Prazo Real - Estimador de prazo de entrega para designers freelancers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
